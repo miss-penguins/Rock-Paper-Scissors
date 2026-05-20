@@ -1,0 +1,27 @@
+import random
+
+options= ("rock", "paper", "scissors")
+winning= ("scissors", "rock", "paper")
+running = True
+
+while running:
+    player= None
+    computer = random.choice(winning)
+
+    while player not in options:
+        player = input("enter your choice, (rock, paper, scissors): ")
+
+    print(f"player: {player}")
+    print(f"computer: {computer}")
+
+    if player == computer:
+        print("it's a tie!")
+    elif options.index(player) == winning.index(computer):
+        print("you win!")
+    else:
+        print("you lose!")
+
+    if not input("wanna play again? (y/n): ").lower() == "y":
+        running = False
+
+print("Thanks for playing!")
